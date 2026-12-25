@@ -160,4 +160,4 @@ Trừ dòng NPU, chỉ tính NPU đủ thời gian quan sát.
 | So thẳng campaign ở các ngành khác nhau | So với kỳ vọng của cùng danh mục và tháng |
 | Slide ghi 8932 có 2.251 NPU | Tính lại từ dữ liệu gốc: **3.740** |
 
-Bảng đầy đủ nằm trong các file `.csv` cùng thư mục. Dashboard: `dashboard.html`. Slide: `slides.pdf`.
+Bảng đầy đủ nằm trong thư mục `tables/`. Dashboard: `dashboard.html`. Slide: `slides.pdf`.

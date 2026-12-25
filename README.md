@@ -1,164 +1,82 @@
-# Multi-Phase Data Analysis & ML Pipeline
+# DAZONE 2026, vòng 2: chất lượng NPU theo campaign ZaloPay
 
-A comprehensive data analysis and machine learning project analyzing user transaction behavior with merchants. This project consists of four analysis phases progressing from data cleaning to advanced machine learning insights.
+Campaign nào mang về người dùng ở lại, và nên chuyển ngân sách đi đâu?
+14 campaign nhóm "Dừng/làm lại" dùng 43,6% ngân sách nhưng chỉ tạo 18,0% NPU chất lượng.
 
-## 📋 Project Overview
+## Dashboard
 
-This repository contains a complete pipeline for analyzing user-merchant transaction data:
+Tải [dashboard.html](Round2/docs/dashboard.html) về rồi mở bằng trình duyệt để lọc và so sánh campaign.
 
-- **Phase 1**: Data Understanding & Cleaning
-- **Phase 2**: Campaign Analysis  
-- **Phase 3**: Machine Learning Pipeline (Feature Engineering, Clustering, Predictions, Advanced Analytics)
+![Dashboard vòng 2](Round2/docs/images/dashboard.png)
 
-## 📁 Directory Structure
+## Slide
+
+[PowerPoint](Round2/docs/slides.pptx) · [PDF](Round2/docs/slides.pdf) · [Báo cáo](Round2/docs/report.md)
+
+<img src="Round2/docs/images/slide-01.png" width="49%" alt="Slide 1">
+<img src="Round2/docs/images/slide-02.png" width="49%" alt="Slide 2">
+<img src="Round2/docs/images/slide-04.png" width="49%" alt="Slide 4">
+<img src="Round2/docs/images/slide-10.png" width="49%" alt="Slide 10">
+<img src="Round2/docs/images/slide-13.png" width="49%" alt="Slide 13">
+<img src="Round2/docs/images/slide-16.png" width="49%" alt="Slide 16">
+
+<details>
+<summary>Xem 11 slide còn lại</summary>
+
+<img src="Round2/docs/images/slide-03.png" width="49%" alt="Slide 3">
+<img src="Round2/docs/images/slide-05.png" width="49%" alt="Slide 5">
+<img src="Round2/docs/images/slide-06.png" width="49%" alt="Slide 6">
+<img src="Round2/docs/images/slide-07.png" width="49%" alt="Slide 7">
+<img src="Round2/docs/images/slide-08.png" width="49%" alt="Slide 8">
+<img src="Round2/docs/images/slide-09.png" width="49%" alt="Slide 9">
+<img src="Round2/docs/images/slide-11.png" width="49%" alt="Slide 11">
+<img src="Round2/docs/images/slide-12.png" width="49%" alt="Slide 12">
+<img src="Round2/docs/images/slide-14.png" width="49%" alt="Slide 14">
+<img src="Round2/docs/images/slide-15.png" width="49%" alt="Slide 15">
+<img src="Round2/docs/images/slide-17.png" width="49%" alt="Slide 17">
+
+</details>
+
+## Phân công
+
+| Phần | Người làm | Vị trí |
+|---|---|---|
+| Làm sạch dữ liệu, phân tích NPU và campaign | [Trieu212203](https://github.com/Trieu212203) | `notebooks/analysis/` |
+| Dashboard, slide, báo cáo, framework đánh giá campaign | [Trieu212203](https://github.com/Trieu212203) | `Round2/` |
+| Machine learning: tạo đặc trưng, phân cụm, dự đoán | Long, [nhatlong113](https://github.com/nhatlong113) | `notebooks/ml/` |
+
+## Cấu trúc thư mục
 
 ```
-.
-├── Data/                              # Input data (CSV files)
-│   ├── transaction_info.xlsx - Sheet1.csv
-│   ├── user_info.xlsx - Sheet1.csv
-│   └── merchant_info.xlsx - Sheet1.csv
-│
-├── Data Structures/                   # Field definitions and data dictionaries
-│   ├── fields.csv
-│   ├── merchant_info.xlsx - Sheet1.csv
-│   ├── transaction_info.xlsx - Sheet1.csv
-│   └── user_info.xlsx - Sheet1.csv
-│
-├── Outputs/                           # Generated outputs from each phase
-│   ├── Phase1/                        # Data cleaning outputs
-│   │   ├── cleaned_txn.csv
-│   │   ├── cleaned_user.csv
-│   │   ├── cleaned_merch.csv
-│   │   └── data_quality_report.txt
-│   │
-│   ├── Phase2/                        # Campaign analysis outputs
-│   │
-│   └── Phase3/                        # ML pipeline outputs
-│       ├── Features/                  # Feature engineering outputs
-│       ├── Unsupervised/              # Clustering & dimensionality reduction
-│       ├── Supervised/                # Classification & prediction models
-│       └── Advanced/                  # Advanced analytics & profiling
-│
-├── phase1_data_understanding_cleaning.ipynb
-├── phase2_npu_cam_paign_analysis.ipynb
-├── phase3_feature_engineering.ipynb
-├── phase3_unsupervised.ipynb
-├── phase3_supervised.ipynb
-├── phase3_advanced.ipynb
-└── README.md (this file)
+Data/                 Ba bảng dữ liệu gốc (giao dịch, người dùng, merchant)
+Round2/               Bài vòng 2
+  docs/               Dashboard, slide, báo cáo; bảng số trong tables/, ảnh trong images/
+  r2/, run_r2.py      Code sinh ra toàn bộ docs/
+  tests/              Kiểm thử
+notebooks/
+  analysis/           phase1 (làm sạch), phase2, phase2.1, insight_based_mixed
+  ml/                 phase3: feature_engineering, unsupervised, supervised, advanced
+Outputs/              Kết quả do notebook sinh ra, chia theo Phase
 ```
 
-## 🚀 Getting Started
+## Chạy lại
 
-### Prerequisites
-- Python 3.7+
-- Jupyter Notebook
-- Required libraries: pandas, numpy, scikit-learn, matplotlib, seaborn, scipy
+Bài vòng 2: xem [Round2/README.md](Round2/README.md).
 
-### Installation
+Notebook: mở từ đâu cũng được, ô đầu tiên tự chuyển về thư mục gốc của repo.
 
-1. Clone or download this repository
-2. Install required dependencies:
-   ```bash
-   pip install pandas numpy scikit-learn matplotlib seaborn scipy
-   ```
-
-3. Place input data files in the `Data/` directory (or they should already be there)
-
-### Running the Pipeline
-
-Execute the notebooks in order:
-
-#### **Phase 1: Data Understanding & Cleaning**
+```bash
+pip install jupyter pandas numpy scipy scikit-learn matplotlib seaborn plotly
 ```
-phase1_data_understanding_cleaning.ipynb
-```
-- **Input**: `Data/*.csv` files
-- **Output**: Cleaned CSV files in `Outputs/Phase1/`
-- **Purpose**: Data exploration, quality assessment, and cleaning
 
-#### **Phase 2: Campaign Analysis**
-```
-phase2_npu_cam_paign_analysis.ipynb
-```
-- **Input**: User and merchant data from `Data/`
-- **Output**: Campaign insights in `Outputs/Phase2/`
-- **Purpose**: Analyze customer segmentation and campaign opportunities
+1. Chạy `phase1_data_understanding_cleaning` trước.
+2. Các notebook `phase2*` và `insight_based_mixed` chạy độc lập với phần ML.
+3. Phần ML chạy theo thứ tự: feature_engineering, unsupervised, supervised, advanced.
+   Tạo sẵn thư mục `Outputs/Phase3/Features/` trước khi chạy.
 
-#### **Phase 3: Machine Learning Pipeline**
+Khi thiếu `Outputs/Phase3/Features/`, các notebook unsupervised, supervised và advanced tự dùng dữ liệu mô phỏng.
+Kết quả đang lưu trong `Outputs/Phase3/` được tạo theo cách này, nên chưa phản ánh người dùng ZaloPay thật.
 
-Run these notebooks sequentially:
+## Giấy phép
 
-1. **Feature Engineering** - `phase3_feature_engineering.ipynb`
-   - **Input**: Cleaned data from Phase 1 (`Outputs/Phase1/cleaned_*.csv`)
-   - **Output**: Features in `Outputs/Phase3/Features/`
-   - **Purpose**: Create ML-ready features
-
-2. **Unsupervised Learning** - `phase3_unsupervised.ipynb`
-   - **Input**: Features from `Outputs/Phase3/Features/`
-   - **Output**: Clusters & embeddings in `Outputs/Phase3/Unsupervised/`
-   - **Purpose**: User segmentation via clustering and dimensionality reduction
-
-3. **Supervised Learning** - `phase3_supervised.ipynb`
-   - **Input**: Features + Unsupervised outputs
-   - **Output**: Predictions in `Outputs/Phase3/Supervised/`
-   - **Purpose**: Build classification/prediction models
-
-4. **Advanced Analytics** - `phase3_advanced.ipynb`
-   - **Input**: Outputs from all previous phases
-   - **Output**: Advanced insights in `Outputs/Phase3/Advanced/`
-   - **Purpose**: Generate final analytics, scores, and segment profiles
-
-## 📊 Data Files
-
-### Input Data (in `Data/` folder)
-- **transaction_info.xlsx - Sheet1.csv**: Transaction records between users and merchants
-- **user_info.xlsx - Sheet1.csv**: User demographics and attributes
-- **merchant_info.xlsx - Sheet1.csv**: Merchant information and categories
-
-### Output Files
-
-**Phase 1 Outputs** (`Outputs/Phase1/`)
-- `cleaned_txn.csv`: Cleaned transaction data
-- `cleaned_user.csv`: Cleaned user data
-- `cleaned_merch.csv`: Cleaned merchant data
-- `data_quality_report.txt`: Data quality metrics and issues found
-
-**Phase 3 Outputs** (`Outputs/Phase3/`)
-- **Features/** - Feature matrices and metadata
-- **Unsupervised/** - User clusters, PCA/t-SNE embeddings, cluster profiles
-- **Supervised/** - Model predictions and evaluation metrics
-- **Advanced/** - Segment profiles, scoring matrices, analytics reports
-
-## 🔧 Configuration
-
-Each notebook is configured with appropriate input/output paths:
-- Input data path: `Data/`
-- Cleaned data path: `Outputs/Phase1/`
-- Feature output: `Outputs/Phase3/Features/`
-- Model outputs: `Outputs/Phase3/[Unsupervised|Supervised|Advanced]/`
-
-## 📝 Notes
-
-- Always run Phase 1 before other phases
-- Phase 2 can run independently of Phase 3
-- Phase 3 must run in order: Feature Engineering → Unsupervised → Supervised → Advanced
-- Check data quality report from Phase 1 before proceeding
-- Each notebook includes visualization and analysis outputs
-
-## 🤝 Contributing
-
-For modifications or improvements, ensure:
-1. Input/output paths remain consistent
-2. Documentation is updated
-3. All dependencies are specified
-
-## 📄 License
-
-[Specify license here]
-
----
-
-**Last Updated**: May 2026
-**Project Status**: Active
+Xem [LICENSE](LICENSE).

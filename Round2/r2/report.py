@@ -1,4 +1,4 @@
-"""Sinh docs/r2/report.md. Lời kết luận viết tay, con số lấy từ analysis.run()."""
+"""Sinh docs/report.md. Lời kết luận viết tay, con số lấy từ analysis.run()."""
 from .analysis import BAD, GOOD, SMALL
 from .framework import GO, MIN_NPU, STOP
 from .text import USE, n, p, sg
@@ -131,5 +131,5 @@ Trừ dòng NPU, chỉ tính NPU đủ thời gian quan sát.
     ["So thẳng campaign ở các ngành khác nhau", "So với kỳ vọng của cùng danh mục và tháng"],
     ["Slide ghi 8932 có 2.251 NPU", f"Tính lại từ dữ liệu gốc: **{n(y.npu)}**"]], right=2)}
 
-Bảng đầy đủ nằm trong các file `.csv` cùng thư mục. Dashboard: `dashboard.html`. Slide: `slides.pdf`.
+Bảng đầy đủ nằm trong thư mục `tables/`. Dashboard: `dashboard.html`. Slide: `slides.pdf`.
 """

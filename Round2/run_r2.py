@@ -1,13 +1,13 @@
 """Vòng 2 (ZaloPay): dựng lại toàn bộ bảng số, báo cáo, dashboard và slide.
 
-    python run_r2.py              # tất cả, ghi vào docs/r2/
+    python run_r2.py              # tất cả, ghi vào docs/
     python run_r2.py --no-slides  # bỏ slide (không cần Node và Playwright)
 """
 import argparse
 
 from r2 import analysis, dashboard, data, pptx_export, report, slides
 
-OUT = data.ROOT / "docs" / "r2"
+OUT = data.ROOT / "docs"
 BUILD = data.ROOT / "outputs" / "r2"   # file trung gian, không commit
 
 
@@ -15,12 +15,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--no-slides", action="store_true")
     args = ap.parse_args()
-    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "tables").mkdir(parents=True, exist_ok=True)
     BUILD.mkdir(parents=True, exist_ok=True)
 
     r = analysis.run()
     for name, d in r["tables"].items():
-        d.to_csv(OUT / f"{name}.csv")
+        d.to_csv(OUT / "tables" / f"{name}.csv")
     (OUT / "report.md").write_text(report.build(r), encoding="utf-8")
     dashboard.write(r["npu"], r["tables"]["campaigns"], r["bench"], OUT / "dashboard.html")
     if not args.no_slides:
